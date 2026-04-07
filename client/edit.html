@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Appointment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body onload="loadSingleAppointment()">
+  <nav class="navbar">
+    <div class="logo">Dental Care</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="appointments.html" class="active">Appointments</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <main class="form-page">
+    <div class="form-card">
+      <div class="form-card-header">Edit Appointment</div>
+
+      <form id="editForm">
+        <label for="editName">Patient Name</label>
+        <input type="text" id="editName" placeholder="Enter patient name" required />
+
+        <div class="two-col">
+          <div>
+            <label for="editDate">Date</label>
+            <input type="text" id="editDate" placeholder="e.g. 20 May" required />
+          </div>
+          <div>
+            <label for="editTime">Time</label>
+            <input type="text" id="editTime" placeholder="e.g. 2:00 PM" required />
+          </div>
+        </div>
+
+        <label for="editTreatment">Treatment</label>
+        <input type="text" id="editTreatment" placeholder="Treatment type" required />
+
+        <div class="btn-row">
+          <button type="submit" class="save-btn">Update Appointment</button>
+          <a href="appointments.html" class="cancel-btn">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="successToast" class="toast hidden">
+    <div class="toast-box" id="toastMessage"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

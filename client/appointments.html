@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Care - Appointments</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body onload="loadAppointments()">
+  <nav class="navbar">
+    <div class="logo">Dental Care</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="appointments.html" class="active">Appointments</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-container">
+    <section class="page-top">
+      <div>
+        <h2>Appointments</h2>
+        <p>Manage patient bookings easily</p>
+      </div>
+      <a href="add.html" class="main-btn small-btn">+ Add Appointment</a>
+    </section>
+
+    <section class="table-card">
+      <div class="table-head">
+        <h3>Patient Appointment List</h3>
+        <p>View, edit and delete appointment records</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Treatment</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsTable"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">No appointments found.</div>
+    </section>
+  </main>
+
+  <div id="deleteModal" class="modal hidden">
+    <div class="modal-box">
+      <h3>Delete Appointment</h3>
+      <p>Are you sure you want to delete this appointment?</p>
+      <div class="modal-actions">
+        <button id="confirmDeleteBtn" class="delete-btn modal-delete">Delete</button>
+        <button type="button" class="cancel-btn" onclick="closeDeleteModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="successToast" class="toast hidden">
+    <div class="toast-box" id="toastMessage"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
